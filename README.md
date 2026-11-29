@@ -42,7 +42,7 @@ The concrete platforms we (and the wider ecosystem) use to query and visualize t
 
 - **[Prometheus](./Chapter%203%20-%20Observability%20Solutions/0%20-%20Prometheus.md)** (~2 days) - what Prometheus is, alternatives, scraping vs. remote-write, querying with PromQL, histograms, recording rules, how OpenTelemetry metrics get in, and too-high vs. too-low cardinality.
 - **[Grafana](./Chapter%203%20-%20Observability%20Solutions/1%20-%20Grafana.md)** (~1.5 days) - the dashboarding layer (including PromQL in Grafana), a high-level look at the LGTM stack (Loki, Grafana, Tempo, Mimir), plus the Tempo (tracing) and Pyroscope (profiling) backends.
-- **[ClickHouse](./Chapter%203%20-%20Observability%20Solutions/2%20-%20ClickHouse.md)** (~2 days) - the column-oriented OLAP database: the coordination service its replication depends on, MergeTree variants, materialized views, schema design for telemetry, and its integrations with the observability ecosystem.
+- **[ClickHouse](./Chapter%203%20-%20Observability%20Solutions/2%20-%20ClickHouse.md)** (~2 days) - the column-oriented OLAP database: ZooKeeper, which its replication depends on, MergeTree variants, materialized views, schema design for telemetry, and its integrations with the observability ecosystem.
 - **[Elastic APM](./Chapter%203%20-%20Observability%20Solutions/3%20-%20Elastic%20APM.md)** (~2 days) - how Elastic's APM evolved from APM Server to Elastic Agent to EDOT, Real User Monitoring with the RUM agent, its features, how its data is stored then and now (from plain Lucene through TSDS and LogsDB), and managing that data with ILM.
 
 ### Chapter 4: DevOps

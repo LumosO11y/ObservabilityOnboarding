@@ -6,82 +6,55 @@
 
 ## Goals
 
-**Evolution of the Architecture**
-
-- APM Server and the classic APM agents
-- Elastic Agent, Fleet, and the APM integration
-- EDOT (Elastic Distributions of OpenTelemetry)
-- Sending OTLP from OpenTelemetry SDKs straight to the APM integration
-
-**Real User Monitoring (RUM)**
-
-- The Elastic APM RUM agent and its framework integrations
-- Getting browser data into the APM integration
-- Its OpenTelemetry-based successor
-
-**Features**
-
-- The Elastic APM data model: transactions, spans, errors, and metrics
-- The Applications UI: services, service map, dependencies, and traces
-- Trace-log correlation
-
-**Data Storage: Then and Now**
-
-- Version-named indices in 7.x
-- Data streams, ECS, and the classic APM data streams
-- OTel-native data streams
-
-**Storage Engines**
-
-- Lucene, the inverted index, doc values, and `_source`
-- Index modes: TSDS and LogsDB
-
-**Data Management**
-
-- Index Lifecycle Management (ILM)
-- Sampling
+- Know how Elastic APM's collection architecture evolved, from APM Server and the classic agents to Fleet, the APM integration, and EDOT, and where our own OTLP setup fits in.
+- Understand how the RUM agent gets browser data into APM, and what its OpenTelemetry-based successor is.
+- Understand the Elastic APM data model, the Applications UI, and trace-log correlation.
+- Understand how APM data has been stored over time: version-named indices, data streams and ECS, and OTel-native data streams.
+- Understand the storage engine underneath: Lucene's inverted index, doc values, `_source`, and the TSDS and LogsDB index modes.
+- Know how ILM and sampling keep the amount of APM data under control.
 
 ## Outcome
 
-**Evolution of the Architecture**
+### Evolution of the Architecture
 
 1. What does APM Server do, and where did it sit between the classic APM agents and Elasticsearch? How did the classic agents send data to it?
 2. What are Elastic Agent and Fleet? What changed when APM Server started running as the APM integration inside a Fleet-managed Elastic Agent instead of as a standalone binary, and what did teams gain from the switch?
 3. What is EDOT? Relate it to the idea of an OpenTelemetry distribution from Chapter 2: what does Elastic add on top of the upstream SDKs and Collector, and what can you still use without it?
-4. Our services are instrumented with OpenTelemetry SDKs and send OTLP straight to the APM integration in a Fleet-managed Elastic Agent, with no EDOT Collector in between. How does the APM integration accept OTLP, what happens to the data on its way into Elasticsearch, and what limitations does Elastic document for this setup?
+4. Our services are instrumented with OpenTelemetry SDKs and send OTLP straight to the APM integration in a Fleet-managed Elastic Agent, with no EDOT Collector in between. How does the APM integration accept OTLP, and what happens to the data on its way into Elasticsearch?
+    - What limitations does Elastic document for this setup?
 
-**Real User Monitoring (RUM)**
+### Real User Monitoring (RUM)
 
 1. What is the Elastic APM RUM agent? What does it capture in the browser, and how do its framework integrations fit in?
 2. RUM data comes from users' browsers rather than from your own servers. How does it reach the APM integration, and what do you have to configure on the APM side before it will accept that data safely?
 3. How does a page load or a user interaction captured by the RUM agent connect to the backend traces it triggers?
 4. What is the state of the RUM agent's OpenTelemetry-based successor, and what would moving to it involve?
 
-**Features**
+### Features
 
 1. What is a transaction in Elastic APM, and how does it differ from a span? How does it map onto the OpenTelemetry span model you learned in Chapter 2?
 2. What do the service inventory, service map, dependencies view, and trace waterfall in Kibana's Applications UI each show you? Which of the golden signals from Chapter 1 appear on a service's overview page?
 3. How does Elastic APM correlate traces with logs? What does a log line need to carry for the link to work?
 
-**Data Storage: Then and Now**
+### Data Storage: Then and Now
 
 1. How did APM Server 7.x store events in Elasticsearch? What does the index naming pattern tell you about how events were split, and what were the consequences of putting the stack version in the index name?
 2. What is a data stream, and how is it different from a plain index behind an alias? How are data streams named, and which data streams do classic APM events end up in?
 3. What is ECS (Elastic Common Schema), and why does classic APM data follow it? Where do custom attributes end up in a classic APM document?
 4. By default, EDOT writes to OTel-native data streams instead of ECS-based ones. How are the documents shaped differently, and how does Elastic keep existing queries and dashboards working against the new shape? Where does that compatibility break down?
 
-**Storage Engines**
+### Storage Engines
 
 1. What is Lucene, and how does Elasticsearch use it? What is an inverted index, and which kinds of queries is it good at?
 2. What are doc values, and what are they for? How do they differ from the inverted index and from `_source`?
 3. What is an index mode in Elasticsearch? What do the time series (TSDS) and LogsDB index modes each change about how data is stored, and which signals end up in each in the OTel-native setup?
 4. Compare Elasticsearch with ClickHouse from the previous part: how does each handle arbitrary, ever-changing attributes, and where would you still pick one over the other for telemetry?
 
-**Data Management**
+### Data Management
 
 1. What is Index Lifecycle Management (ILM)? What phases can a policy have, and which actions can run in each?
 2. Which ILM policies does Elastic APM ship with by default? How do you change the retention of a single data stream without editing a managed policy that an upgrade would overwrite?
-3. Revisit head-based vs. tail-based sampling from Chapter 1. Where does tail-based sampling run in the classic Elastic architecture, and what are its caveats when you use EDOT?
+3. Revisit head-based vs. tail-based sampling from Chapter 1, and the `tail_sampling` processor from the Collector part. Where does tail-based sampling run in the classic Elastic architecture, and what are its caveats when you use EDOT?
 
 ### Links
 

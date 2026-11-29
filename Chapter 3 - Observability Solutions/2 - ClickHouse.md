@@ -4,81 +4,55 @@
 
 ClickHouse is an open-source, column-oriented SQL database built for analytical queries over very large datasets, and one of the databases our team uses. It has become a popular backend for logs, traces, and metrics, both in self-built stacks and in commercial observability products.
 
-This part starts with how ClickHouse stores, merges, and replicates data, and the coordination service that replication depends on. It then covers the table engines and materialized views you'll use to shape data as it arrives, how to design tables for high-volume telemetry, and how ClickHouse fits in with the Collector and Grafana you've already met.
-
 ## Goals
 
-**Storage Fundamentals**
-
-- Understand why a column-oriented database suits analytical workloads.
-- Understand MergeTree tables, merges, and sorting keys.
-- Understand how ClickHouse replicates and shards data.
-
-**The Coordination Service**
-
-- Find out which coordination service ClickHouse replication depends on.
-- Understand what it stores and how clients and servers communicate with it.
-
-**Engines**
-
-- The MergeTree family and when each variant fits
-- The Distributed engine
-
-**Materialized Views**
-
-- Incremental materialized views and aggregating target tables
-
-**Schema Design for Telemetry**
-
-- Partitioning and TTL
-- `LowCardinality`
-- Data-skipping indexes
-- Semi-structured data: `JSON` vs. `Map` columns
-
-**Ecosystem**
-
-- Understand why ClickHouse is used as an observability backend, and its trade-offs.
-- Understand how well ClickHouse integrates with the rest of an observability stack, such as the Collector, Grafana, and ClickStack.
+- Understand why a column-oriented database suits analytical workloads, and how MergeTree tables store, merge, and sort data.
+- Understand how ClickHouse replicates and shards data, and how ZooKeeper, the coordination service replication depends on, works.
+- Know the MergeTree variants and the Distributed engine, and when each one fits.
+- Understand incremental materialized views and why they're paired with aggregating tables.
+- Design tables for high-volume telemetry: partitioning and TTL, `LowCardinality`, data-skipping indexes, and semi-structured attributes.
+- Understand why ClickHouse is used as an observability backend, and how it integrates with the Collector, Grafana, and ClickStack.
 
 ## Outcome
 
-**Storage Fundamentals**
+### Storage Fundamentals
 
 1. What is a column-oriented database, and why is it faster than a row-oriented one for analytical queries? Relate your answer to OLAP vs. OLTP from Chapter 0.
-2. What is the MergeTree family of table engines? What happens during a "merge," and why does ClickHouse prefer fewer, larger inserts?
+2. What is a MergeTree table? What happens during a "merge," and why does ClickHouse prefer fewer, larger inserts?
 3. What is the sorting key (`ORDER BY`) of a MergeTree table? How is ClickHouse's primary key different from a primary key in a traditional SQL database?
-4. How does ClickHouse replicate and shard data across a cluster? What does it need a coordination service for, and which one does it use?
+4. How does ClickHouse replicate and shard data across a cluster? What does it need a coordination service for?
 
-**The Coordination Service**
+### ZooKeeper
 
-Storage Fundamentals question 4 led you to the coordination service that replicated ClickHouse tables depend on. Learn it in its own right:
+Replicated ClickHouse tables depend on ZooKeeper. Learn it in its own right:
 
-1. What problem does a coordination service solve, and why do systems use one instead of building their own coordination? ClickHouse also ships its own implementation of this service: what is it, and why might a team still run the original?
-2. How is a cluster of it architected? What roles do the servers play, and what happens when the leader fails?
-3. How is its data organized? What types of nodes can you create, and what makes each type useful?
-4. How do clients stay connected to it, and what happens to a client's data when its session expires? What is a watch, and how do clients use watches in practice?
-5. What information does ClickHouse store in the coordination service for its replicated tables? If the coordination service goes down, can you still read from and write to those tables?
+1. What problem does a coordination service solve, and why do systems use one instead of building their own coordination? ClickHouse also ships its own implementation of ZooKeeper: what is it, and why might a team still run the original?
+2. How is a ZooKeeper cluster (an ensemble) architected? What roles do the servers play, and what happens when the leader fails?
+3. How is ZooKeeper's data organized? What types of nodes can you create, and what makes each type useful?
+4. How do clients stay connected to ZooKeeper, and what happens to a client's data when its session expires? What is a watch, and how do clients use watches in practice?
+5. What information does ClickHouse store in ZooKeeper for its replicated tables? If ZooKeeper goes down, can you still read from and write to those tables?
 
-**Engines**
+### Engines
 
 1. The MergeTree family includes several variants that change what happens to rows during a merge. Pick two, explain what each one does at merge time, and give an observability use case for each.
 2. Why can a `ReplacingMergeTree` table still return duplicate rows in a query? How do you get correct results anyway, and what does it cost?
 3. What is the Distributed table engine, and how does it relate to the replication and sharding from question 4 of Storage Fundamentals? Does it store any data itself?
 
-**Materialized Views**
+### Materialized Views
 
 1. What is a view in SQL, and what is a materialized view? What does materializing a view buy you, and what does it cost?
 2. How does an incremental materialized view work in ClickHouse, and what exactly triggers it? How is that different from a materialized view in a traditional SQL database?
 3. Why is a materialized view often paired with an aggregating target table? Sketch one that turns raw spans into per-service request counts per minute.
 
-**Schema Design for Telemetry**
+### Schema Design for Telemetry
 
-1. What is a partition key, and how is it different from the sorting key? How do you make ClickHouse delete telemetry automatically after a retention period, and how does your partitioning choice affect that? Why is over-partitioning a common mistake?
+1. What is a partition key, and how is it different from the sorting key? Why is over-partitioning a common mistake?
+    - How do you make ClickHouse delete telemetry automatically after a retention period, and how does your partitioning choice affect that?
 2. What does `LowCardinality` do, and which kinds of telemetry columns benefit from it?
 3. What is a data-skipping index, and how is it different from an index in a row-oriented database? When would you add one to a logs table?
 4. Telemetry attributes are semi-structured. Compare storing them in a `JSON` column vs. a `Map` column: how does a query on a single key perform, and what happens when new keys appear? Which would you choose for span attributes, and why?
 
-**Ecosystem**
+### Ecosystem
 
 1. Why is ClickHouse a popular choice for storing observability data like logs and traces? What trade-offs does it make to get there?
 2. How does telemetry get from an OpenTelemetry Collector into ClickHouse? Look at the tables the exporter creates: which of the schema design choices above does its schema use?
@@ -95,16 +69,11 @@ Storage Fundamentals question 4 led you to the coordination service that replica
 - [MergeTree Table Engine](https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/mergetree)
 - [Replication](https://clickhouse.com/docs/guides/oss/deployment-and-scaling/examples/1-shard-2-replicas)
 
-**The Coordination Service**
-
-<details>
-<summary>Spoiler: open once you've answered Storage Fundamentals question 4</summary>
+**ZooKeeper**
 
 - [ClickHouse Keeper](https://clickhouse.com/docs/guides/oss/deployment-and-scaling/keeper)
 - [ZooKeeper Overview](https://zookeeper.apache.org/doc/current/zookeeperOver.html)
 - [ZooKeeper Programmer's Guide](https://zookeeper.apache.org/doc/current/zookeeperProgrammers.html)
-
-</details>
 
 **Engines**
 
