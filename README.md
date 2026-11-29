@@ -10,10 +10,10 @@ Start here: [Chapter 0 - Foundations/0 - Welcome](./Chapter%200%20-%20Foundation
 
 ### Chapter 0: Foundations
 
-The big-picture fundamentals: core data concepts, systems & Linux, and storage. This chapter is deliberately concept-first - no tooling yet. Estimated duration: ~5 days.
+The big-picture fundamentals: core data concepts, systems & Linux, and storage. This chapter is deliberately concept-first - no tooling yet. Estimated duration: ~5.5 days.
 
 - **[Welcome](./Chapter%200%20-%20Foundations/0%20-%20Welcome.md)** (~0.5 day) - introduction to the onboarding process and how it's organized.
-- **[Big Data Core Concepts](./Chapter%200%20-%20Foundations/1%20-%20Big%20Data%20Core%20Concepts.md)** (~1 day) - the data landscape: the five V's, ETL vs. ELT, OLAP vs. OLTP, data lakes, CAP theorem, and more.
+- **[Big Data Core Concepts](./Chapter%200%20-%20Foundations/1%20-%20Big%20Data%20Core%20Concepts.md)** (~1.5 days) - the data landscape: the five V's, ETL vs. ELT, OLAP vs. OLTP, data lakes, CAP theorem, and more.
 - **[System & Linux](./Chapter%200%20-%20Foundations/2%20-%20System%20&%20Linux.md)** (~2.5 days) - operating systems, virtualization, processes, networking basics, a hands-on Linux terminal exercise, and cron.
 - **[Storage](./Chapter%200%20-%20Foundations/3%20-%20Storage.md)** (~1 day) - block, file, and object storage, DAS vs. NAS vs. SAN, NFS, and how storage survives failed disks.
 
@@ -38,9 +38,9 @@ From the concept of OpenTelemetry to its specification, the Collector, hands-on 
 
 ### Chapter 3: Observability Solutions
 
-The concrete platforms we (and the wider ecosystem) use to query and visualize telemetry - the Grafana stack, ClickHouse, and Elastic APM today, with room to grow into other observability solutions. Estimated duration: ~8 days.
+The concrete platforms we (and the wider ecosystem) use to query and visualize telemetry - the Grafana stack, ClickHouse, and Elastic APM today, with room to grow into other observability solutions. Estimated duration: ~7.5 days.
 
-- **[Prometheus](./Chapter%203%20-%20Observability%20Solutions/0%20-%20Prometheus.md)** (~2.5 days) - what Prometheus is, alternatives, scraping vs. remote-write, querying with PromQL, histograms, recording rules, how OpenTelemetry metrics get in, and too-high vs. too-low cardinality.
+- **[Prometheus](./Chapter%203%20-%20Observability%20Solutions/0%20-%20Prometheus.md)** (~2 days) - what Prometheus is, alternatives, scraping vs. remote-write, querying with PromQL, histograms, recording rules, how OpenTelemetry metrics get in, and too-high vs. too-low cardinality.
 - **[Grafana](./Chapter%203%20-%20Observability%20Solutions/1%20-%20Grafana.md)** (~1.5 days) - the dashboarding layer (including PromQL in Grafana), a high-level look at the LGTM stack (Loki, Grafana, Tempo, Mimir), plus the Tempo (tracing) and Pyroscope (profiling) backends.
 - **[ClickHouse](./Chapter%203%20-%20Observability%20Solutions/2%20-%20ClickHouse.md)** (~2 days) - the column-oriented OLAP database: the coordination service its replication depends on, MergeTree variants, materialized views, schema design for telemetry, and its integrations with the observability ecosystem.
 - **[Elastic APM](./Chapter%203%20-%20Observability%20Solutions/3%20-%20Elastic%20APM.md)** (~2 days) - how Elastic's APM evolved from APM Server to Elastic Agent to EDOT, Real User Monitoring with the RUM agent, its features, how its data is stored then and now (from plain Lucene through TSDS and LogsDB), and managing that data with ILM.

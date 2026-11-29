@@ -30,7 +30,7 @@ Here is a list of concepts that you will have to learn about and research that f
 
 Questions that you should know the answer to at the end of the study block:
 
-1. What came before containerization? Compare "Bare Metal" deployments to Virtual Machines. What is the "Matrix of Hell" in software deployment, and how did it lead to the need for containers?
+1. What came before containerization? Compare "Bare Metal" deployments to Virtual Machines. What problem does running many different apps across many different environments (dev, QA, prod) create, and how did it lead to the need for containers?
 2. Is a container a mini-OS or just a fancy process? Research the role of the Linux Kernel in making containers possible.
 3. Research the "Lifecycle" of a container. What states can a container be in, and what moves it from one state to another?
 4. If an image is a "blueprint," where is it actually stored when you aren't using it? Research Docker Hub and the concept of a "Registry."
