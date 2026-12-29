@@ -47,7 +47,7 @@ The questions build on each other, so go through them in order.
 3. How does a request from a user outside the cluster reach your app? What is an Ingress, what does it need in the cluster in order to work, and what does the Gateway API improve on? Which Kubernetes SIG maintains it?
     - What is an OpenShift Route, and how does it compare to those two? What happens on OpenShift when you create an Ingress object?
 4. In Chapter 2 you learned about gRPC. Walk through how code running outside the cluster makes a gRPC call to a Pod inside it.
-    - What does gRPC need from everything between the client and the Pod? The cluster you'll practice on runs OpenShift 4.16. Can gRPC reach a Pod there through a Route? Go through the Route's TLS termination types one by one, and ask your mentor how the cluster is configured and how we expose gRPC (such as OTLP) today.
+    - What does gRPC need from everything between the client and the Pod? The cluster you'll practice on runs OpenShift 4.16, and its Routes don't support HTTP/2. What does that mean for gRPC? What other ways are there to get OTLP from outside the cluster to a Collector inside it, and what are the trade-offs?
     - How does a Service spread gRPC requests between Pods inside the cluster, and why is the result different from short-lived HTTP/1.1 connections? What other disadvantages does gRPC have for internal communication?
 
 ### Configuring the App

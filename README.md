@@ -2,7 +2,7 @@
 
 Welcome to Lumos! This repository is your gateway to a structured onboarding program designed to bring you up to speed on everything you need to know to work on our team - from core concepts to actual things you might need and use. The program is organized into chapters, each with goals, questions to answer, curated reading, and hands-on exercises.
 
-The full onboarding takes roughly 10 weeks (~51 working days).
+The full onboarding takes roughly 11 weeks (~54.5 working days).
 
 Start here: [Chapter 0 - Foundations/0 - Welcome](./Chapter%200%20-%20Foundations/0%20-%20Welcome.md)
 
@@ -47,7 +47,7 @@ The concrete platforms we (and the wider ecosystem) use to query and visualize t
 
 ### Chapter 4: DevOps
 
-The practitioner's toolbox: containerizing and orchestrating workloads, and the CI/CD tools that ship them. Estimated duration: ~9.5 days (Docker ~1.5, Kubernetes ~5.5, DevOps & CI-CD ~2.5).
+The practitioner's toolbox: containerizing and orchestrating workloads, and the CI/CD tools that ship them. Estimated duration: ~13 days (Docker ~1.5, Kubernetes ~9, DevOps & CI-CD ~2.5).
 
 **Docker**
 
@@ -56,8 +56,8 @@ The practitioner's toolbox: containerizing and orchestrating workloads, and the 
 
 **Kubernetes**
 
-- **[Orchestration](./Chapter%204%20-%20DevOps/1%20-%20Kubernetes/0%20-%20Orchestration.md)** (~3 days) - why containers alone aren't enough, how Kubernetes works internally, running and debugging apps on it, sharing and extending a cluster, and what OpenShift adds.
-- **[Exercise](./Chapter%204%20-%20DevOps/1%20-%20Kubernetes/1%20-%20Exercise.md)** (~1 day) - MCK part 2: run what you built in part 1 on Kubernetes.
+- **[Orchestration](./Chapter%204%20-%20DevOps/1%20-%20Kubernetes/0%20-%20Orchestration.md)** (~6 days) - why containers alone aren't enough, how Kubernetes works internally, running and debugging apps on it, sharing and extending a cluster, and what OpenShift adds.
+- **[Exercise](./Chapter%204%20-%20DevOps/1%20-%20Kubernetes/1%20-%20Exercise.md)** (~1.5 days) - MCK part 2: run what you built in part 1 on Kubernetes.
 - **[Helm](./Chapter%204%20-%20DevOps/1%20-%20Kubernetes/2%20-%20Helm.md)** (~1.5 days) - packaging, templating, and releasing Kubernetes manifests, ending with MCK part 3.
 
 **DevOps & CI-CD**
