@@ -2,7 +2,7 @@
 
 ## Overview
 
-Prometheus is the de-facto standard for metrics collection in cloud-native systems: a time-series database with its own protocol for getting data in and its own query language, PromQL, for getting data out. This part covers what Prometheus is and how it fits into the wider metrics ecosystem, then moves into PromQL itself.
+Prometheus is one of the most widely used metrics systems in cloud-native environments. This part covers what it is, how metrics get into it, how to query them with PromQL, and how cardinality affects it.
 
 ## Goals
 
@@ -18,7 +18,7 @@ Prometheus is the de-facto standard for metrics collection in cloud-native syste
 
 1. What is Prometheus, and what problem does it solve?
 2. Name 2-3 alternatives to Prometheus for metrics collection/storage. How do they differ from Prometheus at a high level?
-3. What does it mean for a solution to be "Prometheus-compatible"? Name 2-3 Prometheus-compatible solutions and what each one adds on top of vanilla Prometheus. Ask your mentor which one our team uses.
+3. What does it mean for a solution to be "Prometheus-compatible"? Name 2-3 Prometheus-compatible solutions and what each one adds on top of Prometheus itself. Ask your mentor which one our team uses.
 4. What are the Prometheus metric types, and what's an example use case for each? How do they map to the generic metric types you learned about in Chapter 1?
 5. Prometheus's default model for getting metrics is scraping. Explain how scraping works: what does Prometheus request, from where, and how often? What format do targets need to expose their metrics in?
 6. Not every piece of software can expose metrics in that format: a database, a Linux host, a network switch, or a third-party binary. What is an exporter, and how does it solve this? Give 3 examples of commonly used exporters and what each one exposes.
@@ -31,8 +31,8 @@ Prometheus is the de-facto standard for metrics collection in cloud-native syste
 ### PromQL
 
 1. What is the difference between an instant vector and a range vector? Give an example PromQL expression using label matchers (`=`, `!=`, `=~`, `!~`).
-2. What's the difference between `rate()` and `irate()`? When would you reach for each?
-3. Which PromQL functions are meant for Counters, and which for Gauges? What goes wrong if you use `rate()` on a Gauge?
+2. What does `rate()` calculate, and what happens when the counter behind it resets? How does `irate()` differ, and when would you use each?
+3. Which PromQL functions are meant for Gauges, and what goes wrong if you use `rate()` on one?
 4. What's the difference between `sum(rate(metric[5m]))` and taking the rate of a series that has already been summed? Which one is correct, and what goes wrong with the other?
 5. Write a PromQL query that returns the percentage of HTTP requests returning a 5xx status, broken down `by (method)`.
 6. What does the `offset` modifier let you do? Use it to write a query that returns only the services whose request rate is now less than half of what it was a day ago.
@@ -46,7 +46,7 @@ Prometheus is the de-facto standard for metrics collection in cloud-native syste
 2. What happens to Prometheus when cardinality gets too high? Which kinds of labels usually cause it?
 3. In a running Prometheus, how would you find which metrics and labels contribute the most series?
 4. Where can you reduce cardinality: in the instrumented code, in the Collector, and in Prometheus itself? What are the options at each point, and what do you lose with each one?
-5. How does a horizontally scalable Prometheus-compatible store, like the ones you found in Prometheus question 3, protect itself from a tenant that suddenly sends far too many series? What does the sender see when that happens?
+5. Prometheus-compatible stores, like the ones you found in Prometheus question 3, are often shared by many teams (tenants). How do they protect themselves from one tenant that suddenly sends far too many series, and what does that sender see?
 6. Now the opposite problem: cardinality that is too low. What happens when two different sources write series with exactly the same name and labels? What errors, or silently wrong results, can you get?
 7. How can this happen with OpenTelemetry metrics? Think about how attributes are translated on the way in (Prometheus question 8), and about running several replicas of a service or several Collectors. What is the single-writer principle in the OpenTelemetry metrics data model, and how do you keep it?
 

@@ -2,7 +2,7 @@
 
 Welcome to Lumos! This repository is your gateway to a structured onboarding program designed to bring you up to speed on everything you need to know to work on our team - from core concepts to actual things you might need and use. The program is organized into chapters, each with goals, questions to answer, curated reading, and hands-on exercises.
 
-The full onboarding takes roughly 10 weeks (~50 working days).
+The full onboarding takes roughly 10 weeks (~51 working days).
 
 Start here: [Chapter 0 - Foundations/0 - Welcome](./Chapter%200%20-%20Foundations/0%20-%20Welcome.md)
 
@@ -34,7 +34,7 @@ From the concept of OpenTelemetry to its specification, the Collector, hands-on 
 - **[Specification & OTLP](./Chapter%202%20-%20OpenTelemetry/1%20-%20Specification%20&%20OTLP.md)** (~3.5 days) - Protobuf, gRPC, OTLP, semantic conventions, and OpAMP.
 - **[The OpenTelemetry Collector](./Chapter%202%20-%20OpenTelemetry/2%20-%20Collector.md)** (~7 days) - pipelines, components, scaling, OTTL, and a hands-on collector deployment.
 - **[Instrumentation](./Chapter%202%20-%20OpenTelemetry/3%20-%20Instrumentation.md)** (~1.5 days) - the API vs. the SDK, Resources and Instrumentation Scope, and instrumenting a real component.
-- **[eBPF](./Chapter%202%20-%20OpenTelemetry/4%20-%20eBPF.md)** (~2.5 days) - running sandboxed programs in the kernel, how OBI and language auto-instrumentation (e.g. Go) use it to instrument apps without code changes, and its uses (and risks) in security.
+- **[eBPF](./Chapter%202%20-%20OpenTelemetry/4%20-%20eBPF.md)** (~2.5 days) - running sandboxed programs in the kernel, how OBI uses it to instrument apps without code changes, what happened to the Go auto-instrumentation project, and its uses (and risks) in security.
 
 ### Chapter 3: Observability Solutions
 
@@ -47,7 +47,7 @@ The concrete platforms we (and the wider ecosystem) use to query and visualize t
 
 ### Chapter 4: DevOps
 
-The practitioner's toolbox: containerizing and orchestrating workloads, and the CI/CD tools that ship them. Estimated duration: ~8.5 days (Docker ~1.5, Kubernetes ~5, DevOps & CI-CD ~2).
+The practitioner's toolbox: containerizing and orchestrating workloads, and the CI/CD tools that ship them. Estimated duration: ~9.5 days (Docker ~1.5, Kubernetes ~5.5, DevOps & CI-CD ~2.5).
 
 **Docker**
 
@@ -56,16 +56,16 @@ The practitioner's toolbox: containerizing and orchestrating workloads, and the 
 
 **Kubernetes**
 
-- **[Orchestration](./Chapter%204%20-%20DevOps/1%20-%20Kubernetes/0%20-%20Orchestration.md)** (~3 days) - why containers alone aren't enough in the cloud, how Kubernetes solves it, and its distributions (OpenShift and managed offerings).
+- **[Orchestration](./Chapter%204%20-%20DevOps/1%20-%20Kubernetes/0%20-%20Orchestration.md)** (~3 days) - why containers alone aren't enough, how Kubernetes works internally, running and debugging apps on it, sharing and extending a cluster, and what OpenShift adds.
 - **[Exercise](./Chapter%204%20-%20DevOps/1%20-%20Kubernetes/1%20-%20Exercise.md)** (~1 day) - MCK part 2: run what you built in part 1 on Kubernetes.
-- **[Helm](./Chapter%204%20-%20DevOps/1%20-%20Kubernetes/2%20-%20Helm.md)** (~1 day) - packaging, templating, and releasing Kubernetes manifests, ending with MCK part 3.
+- **[Helm](./Chapter%204%20-%20DevOps/1%20-%20Kubernetes/2%20-%20Helm.md)** (~1.5 days) - packaging, templating, and releasing Kubernetes manifests, ending with MCK part 3.
 
 **DevOps & CI-CD**
 
 - **[DevOps](./Chapter%204%20-%20DevOps/2%20-%20DevOps%20&%20CI-CD/0%20-%20DevOps.md)** (~0.5 day) - why the industry moved from Waterfall to DevOps, and its core practices.
-- **[CI/CD](./Chapter%204%20-%20DevOps/2%20-%20DevOps%20&%20CI-CD/1%20-%20CI-CD.md)** (~0.5 day) - CI vs. CD, and push-based vs. pull-based deployment models.
+- **[CI/CD](./Chapter%204%20-%20DevOps/2%20-%20DevOps%20&%20CI-CD/1%20-%20CI-CD.md)** (~0.25 day) - CI vs. CD, and push-based vs. pull-based deployment models.
 - **[GitlabCI](./Chapter%204%20-%20DevOps/2%20-%20DevOps%20&%20CI-CD/2%20-%20GitlabCI.md)** (~0.5 day) - push-based pipelines.
-- **[ArgoCD](./Chapter%204%20-%20DevOps/2%20-%20DevOps%20&%20CI-CD/3%20-%20ArgoCD.md)** (~0.5 day) - GitOps-style, pull-based continuous deployment, ending with MCK part 4: turning it into a service with an ApplicationSet.
+- **[ArgoCD](./Chapter%204%20-%20DevOps/2%20-%20DevOps%20&%20CI-CD/3%20-%20ArgoCD.md)** (~1.25 days) - GitOps-style, pull-based continuous deployment, ending with MCK part 4: turning it into a service with an ApplicationSet.
 
 ### Chapter 5: Development
 

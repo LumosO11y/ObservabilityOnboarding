@@ -8,42 +8,30 @@ Containers are the next step after the Virtual Machines you met in Chapter 0.
 
 ## Goals
 
-Here is a list of concepts that you will have to learn about and research that fall under the banner of Docker. It is important to understand these, as they will become your foundation to learning more subjects that will build and expand upon this.
-
-- What came before containerization
-- Containerization
-- Docker
-- Container
-- Image
-- Image layers
-- The process of building an image
-- Adding layers to an image
-- Using an image
-- Dockerfile
-- Docker Compose
-- Network
-- Common Docker commands
-- Debugging a container
-- Docker best practices
+- Understand what came before containers and what problem they solve.
+- Understand what a container is to the Linux kernel.
+- Understand images: how a Dockerfile becomes one, how layers work, and where images are stored.
+- Understand how a container starts, receives signals, and stops.
+- Know how to debug a container, and how to run one with as few privileges as possible.
+- Understand Docker networking and what Docker Compose adds.
 
 ## Outcome
 
 Questions that you should know the answer to at the end of the study block:
 
 1. What came before containerization? Compare "Bare Metal" deployments to Virtual Machines. What problem does running many different apps across many different environments (dev, QA, prod) create, and how did it lead to the need for containers?
-2. Is a container a mini-OS or just a fancy process? Research the role of the Linux Kernel in making containers possible.
-3. Research the "Lifecycle" of a container. What states can a container be in, and what moves it from one state to another?
-4. If an image is a "blueprint," where is it actually stored when you aren't using it? Research Docker Hub and the concept of a "Registry."
-5. How does Docker use "Copy-on-Write" (CoW) strategy? If you delete a file in a top layer that existed in a bottom layer, does the image actually get smaller?
-6. What happens behind the scenes when you run docker build? Research the role of the "Docker Daemon" (the engine) during this process.
-7. What is a Dockerfile, and what is the process to create an image from it and run a container?
-8. Which Dockerfile instructions add a new layer to the image? Why is it a common practice to combine commands (like apt-get update && apt-get install) into a single `RUN` instruction?
+2. Is a container closer to a virtual machine or to a regular process? What does the Linux kernel provide that makes containers possible?
+3. What is an image, and what is a Dockerfile? What happens behind the scenes between running `docker build` and having an image?
+4. Which Dockerfile instructions add a new layer to the image? Why is it a common practice to combine commands (like `apt-get update && apt-get install`) into a single `RUN` instruction?
+5. How does Docker use a "Copy-on-Write" (CoW) strategy? If you delete a file in a top layer that existed in a bottom layer, does the image actually get smaller?
+6. Where are images stored, locally and remotely? What is a registry?
+7. What states can a container be in, and what moves it from one state to another?
+8. How do the `ENTRYPOINT` and `CMD` instructions differ? Both seem to start the application, but how do they behave when you pass arguments to the container?
 9. What is the difference between Linux PID 1 and a container's PID 1? How does that affect the way your app handles the signals sent by `docker stop`?
-10. Research the ENTRYPOINT vs. CMD instructions. Both seem to start the application, but how do they behave differently when you pass arguments to the container?
-11. When managing a "Microservices" architecture, why is manual container management considered "anti-pattern"? How does Compose handle the "Order of Execution" (e.g., making sure the Database starts before the App)?
-12. What is a bridge network, and what is "Isolation" in a Docker network? Research how a container on a Bridge network communicates with the outside internet vs. how it communicates with another container on the same host.
-13. If a container is running but the app inside is crashing, how do you "remote in" to see what's happening? Research the `docker exec` command and how it differs from `docker logs`. What else would you check when debugging a container?
-14. Look up the "Principle of Least Privilege." What are the risks of running your application inside a container as the root user?
+10. An app in a running container is misbehaving. How do you investigate? What can you still check if the container has already exited?
+11. What is the "Principle of Least Privilege"? What are the risks of running your application inside a container as the root user?
+12. What is a bridge network? How does a container on one communicate with the outside internet, and how does it communicate with another container on the same host?
+13. What does Docker Compose give you over running each container by hand? How do you make sure an app starts only once its database is ready for connections?
 
 ### Links
 
@@ -56,8 +44,8 @@ Here you will find useful links that can help you base yourself onto the subject
 **Image**
 
 - <https://kubernetes.io/docs/concepts/containers/images/>
-- <https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/>
-- <https://docs.docker.com/get-started/docker-concepts/building-images/>
+- <https://docs.docker.com/learn/paths/build-and-share-your-own-images/>
+- <https://docs.docker.com/engine/storage/drivers/>
 - <https://aws.amazon.com/compare/the-difference-between-docker-images-and-containers/>
 
 **Container**
@@ -70,21 +58,20 @@ Here you will find useful links that can help you base yourself onto the subject
 
 - <https://www.baeldung.com/ops/docker-guide>
 - <https://www.geeksforgeeks.org/devops/introduction-to-docker/>
-- <https://docs.docker.com/get-started/>
+- <https://docs.docker.com/learn/>
 - <https://www.geeksforgeeks.org/devops/what-is-dockerfile-syntax/>
 - <https://docs.docker.com/build/building/best-practices/>
 - <https://www.digitalocean.com/community/tutorials/how-to-debug-and-fix-common-docker-issues>
-- <https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-registry/>
-- <https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-docker-compose/>
+- <https://docs.docker.com/learn/content/run-a-multi-container-app-with-compose/>
 
 **Docker commands**
 
-- <https://docs.docker.com/get-started/docker_cheatsheet.pdf>
+- <https://www.docker.com/resources/cli-cheat-sheet/>
 - <https://www.geeksforgeeks.org/devops/docker-instruction-commands/>
-- <https://www.bmc.com/blogs/docker-commands/>
+- <https://www.bmc.com/resources/topics/docker-commands.html>
 
 **Videos**
 
-- <https://www.youtube.com/watch?v=DQdB7wFEygo&t=384s>
-- <https://www.youtube.com/watch?v=3c-iBn73dDE&t=5532s>
-- <https://www.youtube.com/watch?v=gAkwW2tuIqE&t=293s>
+- <https://www.youtube.com/watch?v=DQdB7wFEygo>
+- <https://www.youtube.com/watch?v=3c-iBn73dDE>
+- <https://www.youtube.com/watch?v=gAkwW2tuIqE>

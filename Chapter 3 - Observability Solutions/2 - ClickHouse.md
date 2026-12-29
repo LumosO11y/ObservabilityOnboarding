@@ -20,27 +20,27 @@ ClickHouse is an open-source, column-oriented SQL database built for analytical 
 1. What is a column-oriented database, and why is it faster than a row-oriented one for analytical queries? Relate your answer to OLAP vs. OLTP from Chapter 0.
 2. What is a MergeTree table? What happens during a "merge," and why does ClickHouse prefer fewer, larger inserts?
 3. What is the sorting key (`ORDER BY`) of a MergeTree table? How is ClickHouse's primary key different from a primary key in a traditional SQL database?
-4. How does ClickHouse replicate and shard data across a cluster? What does it need a coordination service for?
+4. How does ClickHouse replicate and shard data across a cluster?
 
 ### ZooKeeper
 
-Replicated ClickHouse tables depend on ZooKeeper. Learn it in its own right:
+Replicated ClickHouse tables depend on ZooKeeper.
 
-1. What problem does a coordination service solve, and why do systems use one instead of building their own coordination? ClickHouse also ships its own implementation of ZooKeeper: what is it, and why might a team still run the original?
+1. What problem does a coordination service solve, and why do systems use one instead of building their own coordination?
 2. How is a ZooKeeper cluster (an ensemble) architected? What roles do the servers play, and what happens when the leader fails?
 3. How is ZooKeeper's data organized? What types of nodes can you create, and what makes each type useful?
 4. How do clients stay connected to ZooKeeper, and what happens to a client's data when its session expires? What is a watch, and how do clients use watches in practice?
-5. What information does ClickHouse store in ZooKeeper for its replicated tables? If ZooKeeper goes down, can you still read from and write to those tables?
+5. What information does ClickHouse store in ZooKeeper for its replicated tables? If ZooKeeper goes down, can you still read from and write to those tables? ClickHouse also has its own ZooKeeper-compatible service: what is it, and why might a team still run ZooKeeper?
 
 ### Engines
 
-1. The MergeTree family includes several variants that change what happens to rows during a merge. Pick two, explain what each one does at merge time, and give an observability use case for each.
+1. The MergeTree family includes several variants that change what happens to rows during a merge. Pick `ReplacingMergeTree` and one other, explain what each one does at merge time, and give an observability use case for each.
 2. Why can a `ReplacingMergeTree` table still return duplicate rows in a query? How do you get correct results anyway, and what does it cost?
 3. What is the Distributed table engine, and how does it relate to the replication and sharding from question 4 of Storage Fundamentals? Does it store any data itself?
 
 ### Materialized Views
 
-1. What is a view in SQL, and what is a materialized view? What does materializing a view buy you, and what does it cost?
+1. What is a view in SQL, and what is a materialized view? What does materializing a view gain you, and what does it cost?
 2. How does an incremental materialized view work in ClickHouse, and what exactly triggers it? How is that different from a materialized view in a traditional SQL database?
 3. Why is a materialized view often paired with an aggregating target table? Sketch one that turns raw spans into per-service request counts per minute.
 
@@ -72,8 +72,8 @@ Replicated ClickHouse tables depend on ZooKeeper. Learn it in its own right:
 **ZooKeeper**
 
 - [ClickHouse Keeper](https://clickhouse.com/docs/guides/oss/deployment-and-scaling/keeper)
-- [ZooKeeper Overview](https://zookeeper.apache.org/doc/current/zookeeperOver.html)
-- [ZooKeeper Programmer's Guide](https://zookeeper.apache.org/doc/current/zookeeperProgrammers.html)
+- [ZooKeeper Overview](https://zookeeper.apache.org/doc/r3.9.7/zookeeperOver.html)
+- [ZooKeeper Programmer's Guide](https://zookeeper.apache.org/doc/r3.9.7/zookeeperProgrammers.html)
 
 **Engines**
 

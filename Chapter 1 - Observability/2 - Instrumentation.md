@@ -9,7 +9,6 @@ This part covers instrumentation: the different ways to make an application emit
 - Understand the concept of Instrumentation.
 - Learn about different implementations of Instrumentation (manual vs. automatic).
 - Understand the difference between SDK-based (in-process) instrumentation and system-level (out-of-process) instrumentation.
-- Learn about different Instrumentation technologies.
 
 ## Outcome
 
@@ -19,8 +18,8 @@ In your markdown make sure there is an answer to the following questions:
 
 1. What is Instrumentation? Explain the concept and why it is important in making your application "observable".
 2. What are the different ways of "instrumenting" your application? Can you use these methods at all times? Explain how each works in general.
-3. What doesn't automatic instrumentation allow that manual instrumentation does?
-4. Explain the different use-cases of automatic and manual instrumentation.
+3. What is manual instrumentation, and what is automatic instrumentation?
+4. What can you do with manual instrumentation that you can't with automatic, and the other way around? When would you choose each?
 5. What is SDK-based instrumentation? Where does it run relative to your application, and what does it need from your application's runtime to work?
 6. What is system-level instrumentation (e.g. instrumentation done from inside the kernel)? How does it differ from SDK-based instrumentation in terms of what it can see and what it requires from you?
 7. Compare SDK-based and system-level instrumentation on: depth/richness of the data collected, performance overhead, language/runtime coupling, and how much application code needs to change.

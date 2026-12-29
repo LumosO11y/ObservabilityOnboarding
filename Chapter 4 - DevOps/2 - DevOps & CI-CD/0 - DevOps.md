@@ -2,62 +2,26 @@
 
 ## Overview
 
-DevOps is a cultural and professional movement, not a specific tool or job title, that stresses communication, collaboration, and shared accountability between software developers (Dev) and IT operations (Ops). It grew out of the limitations of the Waterfall model and, later, Agile.
+This part covers what DevOps is, where it came from, and the practices behind it.
 
 ## Goals
 
-Before diving into GitlabCI and ArgoCD, you should know what DevOps is.
-
-**The Culture & Why It Exists**
-
-- What is DevOps (culture vs. tool vs. job title)
-- Why is it important
-- What problems does it solve
-- What the DevOps cycle includes
-- The "Dev vs. Ops" silo problem and shared accountability
-- The "You Build It, You Run It" philosophy
-
-**Where DevOps Came From**
-
-- The Waterfall Model and its phases
-- Why Waterfall struggled at scale
-- Time to Market / velocity as a competitive pressure
-
-**Core Practices & Pillars**
-
-- CI/CD (covered in depth in the next part)
-- Infrastructure as Code (IaC)
-- Configuration Management
-- Environment parity (Dev/Staging/Production)
-- Automation (build, test, deploy)
-- Version control as a foundation
-- Observability and Monitoring's place in DevOps
-- Feedback loops
-
-**Release & Operations Practices**
-
-- Feature flags
-- Canary releases and blue-green deployments
-- Change management and release cadence
-- On-call and incident response
-- Blameless postmortems and incident culture
-- Toil reduction
-
-**Adjacent Disciplines**
-
-- SRE (Site Reliability Engineering) vs. DevOps - where they overlap and differ
-- GitOps and its relation to Infrastructure as Code
+- Understand what DevOps is and what problems it solves.
+- Know the Waterfall Model and why the industry moved away from it.
+- Understand Infrastructure as Code and environment parity (Dev/Staging/Production).
+- Know the release practices that make deployments less risky.
+- Understand how teams learn from incidents and reduce toil.
+- Understand where Observability and SRE fit next to DevOps.
 
 ## Outcome
 
 1. What is DevOps, and why is it described as a culture rather than a tool or job title?
-2. What were the main phases of the Waterfall Model, and what were its "fatal flaws" that pushed the industry away from it?
-3. What is Infrastructure as Code, and why does it help keep Development and Production environments in sync?
+2. What were the main phases of the Waterfall Model, and what problems pushed the industry away from it?
+3. What is Infrastructure as Code, and what problems does it solve?
 4. Where does Observability fit into DevOps? Is it part of DevOps, or a separate discipline? Explain your answer.
 5. What are feature flags, canary releases, and blue-green deployments? What risk does each one reduce?
 6. What is a blameless postmortem, and why does blamelessness matter? What is toil, and why do teams track it?
 7. What is the difference between DevOps and SRE (Site Reliability Engineering)? Where do they overlap?
-8. What is GitOps, and how does it relate to the DevOps principle of Infrastructure as Code?
 
 ### Links
 
@@ -70,6 +34,9 @@ Before diving into GitlabCI and ArgoCD, you should know what DevOps is.
 - <https://www.geeksforgeeks.org/devops/devops-lifecycle/>
 - <https://www.baeldung.com/cs/continuous-integration-deployment-delivery>
 - <https://www.baeldung.com/ops/devops-vs-sre>
+- <https://martinfowler.com/articles/feature-toggles.html>
+- <https://sre.google/sre-book/postmortem-culture/>
+- <https://sre.google/sre-book/eliminating-toil/>
 
 **Videos**
 

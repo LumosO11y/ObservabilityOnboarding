@@ -2,7 +2,7 @@
 
 ## Overview
 
-**Elastic APM** is the application performance monitoring solution of the Elastic Stack: it collects traces, errors, and metrics from applications, stores them in Elasticsearch, and presents them in Kibana. Its collection architecture has changed several times, and deployments you'll meet in the wild may be on any of these generations, so it's worth knowing all of them.
+**Elastic APM** is the application performance monitoring solution of the Elastic Stack: it collects traces, errors, and metrics from applications, stores them in Elasticsearch, and presents them in Kibana. Its collection architecture has changed several times, and existing deployments may be on any of these generations, so it's worth knowing all of them.
 
 ## Goals
 
@@ -20,7 +20,7 @@
 1. What does APM Server do, and where did it sit between the classic APM agents and Elasticsearch? How did the classic agents send data to it?
 2. What are Elastic Agent and Fleet? What changed when APM Server started running as the APM integration inside a Fleet-managed Elastic Agent instead of as a standalone binary, and what did teams gain from the switch?
 3. What is EDOT? Relate it to the idea of an OpenTelemetry distribution from Chapter 2: what does Elastic add on top of the upstream SDKs and Collector, and what can you still use without it?
-4. Our services are instrumented with OpenTelemetry SDKs and send OTLP straight to the APM integration in a Fleet-managed Elastic Agent, with no EDOT Collector in between. How does the APM integration accept OTLP, and what happens to the data on its way into Elasticsearch?
+4. Our services are instrumented with OpenTelemetry SDKs and send OTLP straight to the APM integration in a Fleet-managed Elastic Agent, and that Agent isn't configured as an OpenTelemetry Collector. How does the APM integration accept OTLP, and what happens to the data on its way into Elasticsearch?
     - What limitations does Elastic document for this setup?
 
 ### Real User Monitoring (RUM)
@@ -73,9 +73,10 @@
 - [Elastic OpenTelemetry (EDOT)](https://www.elastic.co/docs/reference/opentelemetry)
 - [Elastic OpenTelemetry Reference Architecture](https://www.elastic.co/docs/reference/opentelemetry/architecture)
 - [Elastic OpenTelemetry Compared to Upstream](https://www.elastic.co/docs/reference/opentelemetry/compatibility/edot-vs-upstream)
-- [EDOT Collector](https://www.elastic.co/docs/reference/edot-collector)
+- [Elastic Agent as an OpenTelemetry Collector (formerly EDOT Collector)](https://www.elastic.co/docs/reference/edot-collector)
 - [EDOT SDKs](https://www.elastic.co/docs/reference/opentelemetry/edot-sdks)
 - [Use OpenTelemetry with Elastic APM](https://www.elastic.co/docs/solutions/observability/apm/opentelemetry)
+- [OpenTelemetry Limitations in Elastic APM](https://www.elastic.co/docs/solutions/observability/apm/opentelemetry/limitations)
 - [Limitations of Elastic OpenTelemetry](https://www.elastic.co/docs/reference/opentelemetry/compatibility/limitations)
 - [Upgrade to Version 9.0](https://www.elastic.co/docs/solutions/observability/apm/upgrade-to-version-9)
 
