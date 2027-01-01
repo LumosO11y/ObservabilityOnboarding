@@ -2,260 +2,198 @@
 
 ## Overview
 
-The next step in the evolution of containers was merging containerization with the concept of scale, and doing so in a Cloud environment where compute is ephemeral. The result is Kubernetes, or K8s for short.
+In the Docker part you ran containers on a single machine. This part covers Kubernetes (K8s for short), which runs them across many: how it works internally, how to run different kinds of apps on it, and how to investigate when something goes wrong.
 
 ## Goals
 
-Under the subject of Kubernetes, we will touch upon, and you will learn, the following:
-
-- Scale
-- Cloud environment
-- Cluster
-- Cluster architecture
-- Control plane components: API server, etcd, Scheduler, Controller Manager
-- Orchestration
-- Nodes
-- Control plane nodes (historically "master" nodes)
-- Infra nodes
-- Worker Nodes
-- Pods
-- Labels, selectors & annotations
-- Init containers & sidecar containers
-- Controllers
-- Custom Resource
-- CRD
-- Operators
-- Admission Webhooks (Mutating & Validating)
-- Services and Service types
-- Ingress and the Gateway API
-- Cluster DNS
-- Volumes
-- PVC
-- Access modes
-- Storage classes
-- Requests & limits
-- Taints, tolerations & affinity
-- Namespaces
-- ResourceQuota
-- Configmap
-- Secret
-- Downward API
-- Probes
-- Deployment
-- Rolling updates & rollbacks
-- DaemonSet
-- ReplicaSet
-- StatefulSet
-- Job
-- CronJob
-- Authentication & authorization
-- ServiceAccounts
-- RBAC
-- Pod Security Admission & securityContext
-- Kubeconfig & contexts
-- Finalizers, owner references & garbage collection
-- Troubleshooting & Events
-- K8S declarative API
-- Horizontal Pod Autoscaler (HPA)
-- KEDA
-- Kubernetes distributions: OpenShift and managed offerings (EKS, GKE, AKS)
-- Security Context Constraints (SCCs)
-- OpenShift Routes
+- Understand what problems an orchestrator solves, and when you don't need one.
+- Understand the declarative model, and which components of a cluster make it work.
+- Know the main workload types and which kind of app each one fits.
+- Understand how traffic, configuration, and storage reach a Pod.
+- Understand how Pods are placed on nodes, and how they scale.
+- Know how to investigate a Pod that isn't working.
+- Understand who can do what in a cluster, and what a Pod is allowed to do on its node.
+- Understand how Kubernetes is extended, and what OpenShift adds to it.
 
 ## Outcome
 
-<details>
-<summary><strong>Questions you should be able to answer by the end of this block (click to expand)</strong></summary>
+The questions build on each other, so go through them in order.
 
-### Cloud and Orchestration
+### Why Orchestration
 
-1. Why is the "Cattle vs. Pets" analogy fundamental to understanding why we need orchestration in a cloud environment?
-2. In your own words, describe the exact moment a company grows out of "just using Docker" and begins to actually need an orchestrator like Kubernetes. When would a team be better off staying with something simpler, like Docker Compose or a managed PaaS?
+1. You run an app with Docker Compose on one server. What do you have to do by hand when the server dies, when traffic triples, and when a new version ships? Which of these does a container orchestrator take over, and when would Compose or a managed PaaS still be the better choice?
 
-### Cluster Architecture & Nodes
+### Running an App
 
-1. If the Control Plane is the "brain" of the cluster, what happens to the currently running applications if that brain temporarily loses power?
-2. Define, in one sentence each, what a Control Plane node (historically called a "master" node), an Infra Node, and a Worker Node are each responsible for. Why is it a Worker Node and not an Infra Node that would typically run a team's actual application?
-3. What are the API server, etcd, the Scheduler, and the Controller Manager each responsible for? Which of them is the only one that reads and writes etcd directly, and why does that matter?
-4. Walk through what happens between running `kubectl apply -f deployment.yaml` and a container actually starting on a node. Which components touch the request, and in what order?
+1. What is a Pod? Why does Kubernetes run Pods instead of running containers directly?
+2. If you create a Pod on its own and its node dies, what happens to the Pod? What does a Deployment change about that?
+    - What is a ReplicaSet, and where does it sit between the Deployment and the Pods? How do labels and selectors tell each of them which Pods are theirs?
+3. What is the difference between a declarative and an imperative API, and which one is Kubernetes? What is a controller, and how does its reconciliation loop get the cluster to match what you asked for?
+    - You delete a field from your manifest and run `kubectl apply` again. How does `kubectl` know that the field used to be there? What is an annotation, how is it different from a label, and what else do tools use annotations for?
+4. You change the image of a Deployment. What happens to the old Pods and the new ones, step by step? How do you go back if the new version is bad?
 
-### Pods & Workload Controllers
+### Inside the Cluster
 
-1. Why does Kubernetes use Pods as the smallest unit of deployment instead of just running containers directly?
-2. What are labels and selectors? How do a Deployment, its ReplicaSet, and a Service each use them to find "their" Pods? What's an annotation, and how is it different from a label?
-3. What is the primary difference between a Deployment (for stateless apps like a web server) and a StatefulSet (for databases)?
-4. Describe how a Controller uses a "reconciliation loop" to move the cluster from its current state to the desired state. What does it mean that the Kubernetes API is declarative rather than imperative, and how does the loop make that work?
-5. Deployments and StatefulSets are meant to keep Pods running forever. What are a Job and a CronJob for, and what does it mean for a Job's Pod to have "completed" rather than crashed? (Hint: think back to the Linux part of Chapter 0.)
-6. What is an init container, and what is a sidecar container? Give a use case for each. How could you run a telemetry collector next to your app as a sidecar, and what would you gain or lose compared to running one per node as a DaemonSet?
-7. When you change the image of a Deployment, how does a rolling update replace the old Pods with new ones? How do you roll back a rollout that turned out to be bad?
+1. The controllers from the previous section have to run somewhere. What is the control plane, and what are the API server, etcd, the Scheduler, and the Controller Manager each responsible for? Which of them reads and writes etcd directly, and why does that matter? What is a worker node, and what runs on every one of them?
+2. Walk through what happens between running `kubectl apply -f deployment.yaml` and a container actually starting on a node. Which components take part, and in what order?
+    - Now the control plane becomes unavailable. What happens to the apps that are already running, and what stops working?
+3. Someone has to install and operate all of these components. What is OpenShift, and how does it relate to upstream Kubernetes? What does a cloud provider's managed offering (EKS, GKE, AKS) take over for you, and what do you give up? Ask your mentor why we don't use one.
 
-### Networking & Traffic (Services & Ingress)
+### Reaching the App
 
-1. Since Pods are frequently destroyed and recreated with new IP addresses, how does a Service let other apps reliably find them?
-2. What are the different Service types (e.g. ClusterIP), and when would you use each?
-3. What is a headless Service? Why does a StatefulSet running a replicated database (like the ClickHouse cluster from Chapter 3) need one?
-4. How does a Pod resolve a name like `my-service.my-namespace`? Which component answers that DNS query, and what happens to the whole cluster if it goes down?
-5. What is the difference between a Service and an Ingress? How do they work together to get a user from the internet to your code?
-6. What is the Gateway API, and which Kubernetes SIG maintains it? What limitations of Ingress was it designed to address?
-7. OpenShift (covered under Distributions below) has its own object for exposing apps: the Route. What is a Route, and how does it compare to Ingress and the Gateway API? What happens on OpenShift when you create an Ingress object?
-8. How would a gRPC connection be made between code running outside a k8s cluster and a Pod inside that cluster? Walk through the entire flow.
-9. What are the disadvantages of gRPC in internal cluster communication?
+1. What happens to a Pod's IP address when the Pod is replaced? What is a Service, and how does it know which Pods to send traffic to?
+    - Which types of Service are there, and when would you use each?
+2. How does a Pod turn the name of a Service, like `my-service`, into an address? Which component answers that DNS query, and what happens to the cluster if it goes down?
+3. How does a request from a user outside the cluster reach your app? What is an Ingress, how does it work together with a Service, and what does it need in the cluster in order to work? What is the Gateway API, which limitations of Ingress was it designed to address, and which Kubernetes SIG maintains it?
+    - What is an OpenShift Route, and how does it compare to those two? What happens on OpenShift when you create an Ingress object?
+4. In Chapter 2 you learned about gRPC. Walk through how code running outside the cluster makes a gRPC call to a Pod inside it.
+    - What does gRPC need from everything between the client and the Pod? The cluster you'll practice on runs OpenShift 4.16, and its Routes don't support HTTP/2. What does that mean for gRPC? What other ways are there to get OTLP from outside the cluster to a Collector inside it, and what are the trade-offs?
+    - How does a Service spread gRPC requests between Pods inside the cluster, and why is the result different from short-lived HTTP/1.1 connections? What other disadvantages does gRPC have for internal communication?
 
-### Storage & Persistence (Volumes)
+### Configuring the App
 
-1. If a container is deleted, the data inside it is lost forever. How do PersistentVolumes (PV), PersistentVolumeClaims (PVC), and Storage Classes break this cycle? Who creates each one?
-2. What are a PersistentVolume's access modes? Relate them to the storage types and architectures from the Storage part of Chapter 0: which kind of storage can back a volume that Pods on several nodes write to at the same time, and why?
+1. The same image has to run in dev and in production with different settings. What is a ConfigMap, how can its values reach a container, and what happens to a running Pod when you change it?
+    - What is the Downward API, and what can a container learn from it that you couldn't write in a ConfigMap ahead of time?
+2. What is a Secret, and how is it different from a ConfigMap? How is it stored, is it encrypted, and who can read it? What are the risks of putting a password in the image instead?
 
-### Scheduling & Resource Management
+### Beyond Stateless Apps
 
-1. What is the difference between a container's resource request and its limit? Which one does the Scheduler look at, and which one is enforced while the container runs?
-2. What happens when a container goes over its memory limit, and what happens when it goes over its CPU limit? Why are the two outcomes so different?
-3. What are taints and tolerations? How would you use them to make sure that only logging and monitoring workloads land on your Infra Nodes?
-4. How is node affinity (or a `nodeSelector`) different from a toleration? Why do you often need both to pin a workload to a specific set of nodes?
+1. What happens to the files a container wrote when its Pod is replaced? What are a PersistentVolume, a PersistentVolumeClaim, and a StorageClass, and who creates each one?
+    - What are access modes? Based on the storage types from Chapter 0, which kind of storage can Pods on several nodes write to at the same time, and why?
+2. What would go wrong if you ran a replicated database, like the ClickHouse cluster from Chapter 3, as a Deployment? What does a StatefulSet do differently? What is a headless Service, and why does a StatefulSet need one?
+3. Not every app is supposed to run forever. What are a Job and a CronJob, and how does Kubernetes know that a Job's Pod completed rather than crashed? (Hint: think back to how Linux processes end.)
+4. What are a DaemonSet, an init container, and a sidecar container? Give a use case for each. Which of them would you use to run an OpenTelemetry Collector close to your apps, and what are the trade-offs?
 
-### Namespaces & Resource Quotas
+### Sharing the Nodes
 
-1. What is a Namespace, and what problem does it solve for a cluster shared by multiple teams?
-2. What is a ResourceQuota, and how does it stop one team's namespace from starving another's on a shared cluster? How does it relate to the requests and limits you'd set on an individual Pod's containers?
+1. What is the difference between a container's resource request and its limit? Which one does the Scheduler look at, and which one is enforced while the container runs? What happens when a container goes over its memory limit, and why is that different from going over its CPU limit?
+2. Several teams run their apps on the same nodes. What is a Namespace, and what does it separate? How does it change the name you use to reach a Service? How does a ResourceQuota limit a team, and what does it have to do with requests and limits?
+3. What is an Infra Node in OpenShift, and what is meant to run on it? What do taints, tolerations, node affinity, and `nodeSelector` each do, and which of them would you need so that monitoring workloads run only on the Infra Nodes and nothing else does?
+4. Traffic to your app grows. Walk through what the Horizontal Pod Autoscaler (HPA) does, from the moment CPU usage goes up until new Pods are serving traffic. Where does it get its numbers from, and how does it decide how many Pods to run? What happens if there's no room left on the nodes?
+    - What is KEDA, and which scaling needs is it built for? What does it add on top of the HPA, and how do the two work together?
 
-### Configuration & Secrets
+### When Something Goes Wrong
 
-1. How does a ConfigMap allow you to change the behavior of an application without having to rebuild the entire Docker image?
-2. Why is it a security risk to hardcode database passwords inside a container image instead of using a Kubernetes Secret? Secrets are base64-encoded: is that encryption, and who can read them?
-3. Kubernetes also has a Downward API. What is it, what kind of information does it expose to a running container, and how is that data fundamentally different from what a ConfigMap gives you?
+1. What are liveness, readiness, and startup probes? What does Kubernetes do when each one fails, and what happens if you mix them up? How do they affect the rolling update and the Service you learned about above?
+2. A Pod is `Pending`, in `ImagePullBackOff`, in `CrashLoopBackOff`, or was `OOMKilled`. What does each of these tell you, and what would you look at first? What are Events, when are they more useful than logs, and how long are they kept?
+    - How do you see the logs of a container's previous run, after it crashed and restarted?
+    - The image has no shell and no debugging tools. How can you still investigate the running container?
 
-### Access Control & Pod Security
+### Access Control
 
-1. What is the difference between authentication and authorization in the Kubernetes API? Is there a "User" object in Kubernetes? If not, how does the API server know who you are?
-2. What is a ServiceAccount? How does a Pod use one to talk to the API server, and where does the Pod's credential come from?
-3. What are a Role and a ClusterRole, and a RoleBinding and a ClusterRoleBinding? What happens when you bind a ClusterRole using a RoleBinding?
-4. What is a Pod's `securityContext`? What does each of `runAsNonRoot`, `readOnlyRootFilesystem`, and dropping Linux capabilities protect against?
-5. What is Pod Security Admission? What are its levels, and how is it turned on for a namespace?
+1. What is the difference between authentication and authorization in the Kubernetes API? How does the API server know who you are, and is there a "User" object? What is a ServiceAccount, and where does a Pod get its credentials from?
+2. Once the API server knows who is asking, how does it decide what they may do? What are a Role, a ClusterRole, a RoleBinding, and a ClusterRoleBinding, and how do you give a Pod permission to list the Pods in its namespace? What happens when you bind a ClusterRole using a RoleBinding?
+3. What is in a kubeconfig file, and what is a context? What is the danger of having several clusters in one file, and how do you avoid running a command against the wrong cluster?
 
-### Health & Extending the API
+### Pod Security
 
-1. Compare Liveness, Readiness, and Startup Probes. What happens if you mix them up?
-2. How do Custom Resources (CRs) and Custom Resource Definitions (CRDs) allow Kubernetes to manage things it wasn't originally built for, like a specific type of database or an SSL certificate?
-3. A CRD only defines a new resource type - it doesn't make anything happen on its own. What is the Operator pattern, and what role does a custom Controller play in making a CRD actually "do something"? (e.g. the OpenTelemetry Operator - what does it manage?)
-4. A Controller reacts *after* a resource is already stored. How does Kubernetes let something intercept - and even modify - a resource the moment it's submitted, before it's ever persisted? Research Mutating and Validating Admission Webhooks. The OpenTelemetry Operator can add auto-instrumentation (from Chapter 2) to your Pods without you editing their manifests - what does it actually change in the Pod, and which kind of webhook makes that possible?
+1. RBAC controls what a Pod can do in the Kubernetes API, but not what its containers can do on the node. In the Docker part you learned about the risks of running as root. What can you restrict with a Pod's `securityContext`, and what do `runAsNonRoot`, `readOnlyRootFilesystem`, and dropping Linux capabilities each protect against?
+2. A `securityContext` is written by whoever writes the manifest. How can a cluster enforce a minimum? What is Pod Security Admission, which levels can it enforce, and how is it turned on for a namespace?
+3. What are OpenShift's Security Context Constraints (SCCs), and how do they differ from Pod Security Admission? How does OpenShift decide which SCC a Pod gets, and what do ServiceAccounts and RBAC have to do with it? What does the default SCC prevent a Pod from doing that upstream Kubernetes allows, and why might an image that runs fine on upstream Kubernetes fail on OpenShift?
 
-### Cluster Operations
+### Extending Kubernetes
 
-1. What is a kubeconfig file, and what is a context? Why is having several clusters in one kubeconfig dangerous, and what habits keep you from running a command against the wrong cluster?
-2. What are owner references, and what is cascading deletion? Starting from a Deployment, trace the chain of owners down to its Pods. What happens to them when you delete the Deployment, and how does an orphan deletion change that?
-3. When an operator (like the OpenTelemetry Operator from the Health & Extending the API questions) creates Kubernetes objects for a custom resource, how does it use owner references? What happens to those objects when you delete the custom resource, and what does the operator do if you delete or edit one of them by hand?
-4. What is a finalizer? Why do operators often add their own finalizers to the resources they manage? Why does a namespace sometimes get stuck in `Terminating`, and why is force-removing its finalizers risky?
-
-### Troubleshooting
-
-1. A Pod is `Pending`, in `ImagePullBackOff`, in `CrashLoopBackOff`, or was `OOMKilled`. What does each of these tell you, and what would you look at first for each one?
-2. What are Kubernetes Events? Why are they often more useful than logs when a Pod never started, and how long do they stick around?
-3. A container crashed and was restarted. How do you see the logs from the run that crashed, rather than the current one?
-4. Your container image has no shell and no debugging tools. How can you still get a shell next to the running container to investigate?
-
-### Scaling
-
-1. Describe the chain of events that occurs when the Horizontal Pod Autoscaler (HPA) notices a spike in CPU usage on your web application.
-2. The standard HPA scales on metrics like CPU and memory. What is KEDA, and what kind of scaling need does it cover that the standard HPA can't? How does KEDA relate to the HPA under the hood?
-
-### Kubernetes Distributions ("Flavors")
-
-1. Everything so far has been "vanilla" (upstream) Kubernetes. What is OpenShift, and how does it relate to vanilla Kubernetes - is it a fork, a distribution, or something else?
-2. What are OpenShift's Security Context Constraints (SCCs), and how do they differ from Pod Security Admission? What does OpenShift's default SCC prevent a Pod from doing that vanilla Kubernetes allows by default?
-3. Compare running your own Kubernetes distribution (vanilla or OpenShift) to using a cloud provider's managed offering (EKS, GKE, AKS). What operational responsibility does a managed control plane take off your plate, and what do you give up in exchange? Why don't we use cloud provider's managed clusters?
-
-</details>
+1. What is a Custom Resource Definition (CRD)? If you create a CRD and a resource of that new type, what happens in the cluster? What is an operator, what part does its controller play, and what does the OpenTelemetry Operator manage?
+2. The OpenTelemetry Operator can add auto-instrumentation (from Chapter 2) to your Pods without you editing their manifests. How do you tell it which Pods to instrument? What does it change in the Pod, and at which point between `kubectl apply` and etcd does that happen? What are admission webhooks, how do the different kinds compare, and which kind makes this possible?
+3. What are owner references, and how does garbage collection use them? Trace the owners from a Pod up to its Deployment: what happens to each of them when you delete the Deployment, and how does an orphan deletion change that?
+    - How does an operator use owner references on the objects it creates? What happens to those objects when you delete the custom resource, and when you delete or edit one of them by hand?
+    - What is a finalizer, and why do operators use them? Why can a namespace get stuck in `Terminating`, and what is the risk of removing its finalizers by force?
 
 ### Links
-
-Here is a list of recommended reading materials to help you understand K8S. Also, feel free to use the Goals list above to find what you need to read in the links.
 
 <details>
 <summary><strong>Curated reading, grouped by topic (click to expand)</strong></summary>
 
 **Intro**
 
-- <https://www.geeksforgeeks.org/devops/introduction-to-kubernetes-k8s/>
-- <https://www.baeldung.com/ops/kubernetes>
+- <https://kubernetes.io/docs/concepts/overview/>
+- <https://www.baeldung.com/ops/kubernetes-series>
+- [Kubernetes Crash Course (video)](https://www.youtube.com/watch?v=X48VuDVv0do)
 
-**From the K8S Docs**
+**Running an App**
+
+- <https://kubernetes.io/docs/concepts/workloads/pods/>
+- <https://kubernetes.io/docs/concepts/workloads/controllers/deployment/>
+- <https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/>
+- <https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/>
+- <https://kubernetes.io/docs/concepts/architecture/controller/>
+- <https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/>
+
+**Inside the Cluster**
 
 - <https://kubernetes.io/docs/concepts/overview/components/>
 - <https://kubernetes.io/docs/concepts/architecture/>
-- <https://kubernetes.io/docs/concepts/containers/>
-- <https://kubernetes.io/docs/concepts/workloads/pods/>
-- <https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/>
-- <https://kubernetes.io/docs/concepts/workloads/pods/init-containers/>
-- <https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/>
-- <https://kubernetes.io/docs/concepts/workloads/controllers/>
-- <https://kubernetes.io/docs/concepts/services-networking/>
+- <https://www.redhat.com/en/technologies/cloud-computing/openshift>
+- [Kubernetes architecture (video)](https://www.youtube.com/watch?v=T4Z7visMM4E)
+- [Kubernetes components (video)](https://www.youtube.com/watch?v=xj_GjnD4uyI)
+
+**Reaching the App**
+
+- <https://kubernetes.io/docs/concepts/services-networking/service/>
 - <https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/>
+- <https://kubernetes.io/docs/concepts/services-networking/ingress/>
 - <https://kubernetes.io/docs/concepts/services-networking/gateway/>
 - <https://gateway-api.sigs.k8s.io/>
-- <https://kubernetes.io/docs/concepts/storage/>
-- <https://kubernetes.io/docs/concepts/configuration/>
-- <https://kubernetes.io/docs/concepts/scheduling-eviction/>
+- [HTTP/2 on OpenShift 4.16 Ingress Controllers](https://docs.okd.io/4.16/networking/networking_operators/ingress-operator.html#nw-http2-haproxy_configuring-ingress)
+- <https://kubernetes.io/blog/2018/11/07/grpc-load-balancing-on-kubernetes-without-tears/>
+
+**Configuring the App**
+
+- <https://kubernetes.io/docs/concepts/configuration/configmap/>
 - <https://kubernetes.io/docs/concepts/workloads/pods/downward-api/>
-- <https://kubernetes.io/docs/concepts/extend-kubernetes/operator/>
-- <https://opentelemetry.io/docs/platforms/kubernetes/operator/>
-- <https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/>
-- <https://kubernetes.io/docs/concepts/policy/resource-quotas/>
+- <https://kubernetes.io/docs/concepts/configuration/secret/>
+- <https://kubernetes.io/docs/concepts/security/secrets-good-practices/>
+
+**Beyond Stateless Apps**
+
+- <https://kubernetes.io/docs/concepts/storage/persistent-volumes/>
+- <https://kubernetes.io/docs/concepts/storage/storage-classes/>
+- <https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/>
 - <https://kubernetes.io/docs/concepts/workloads/controllers/job/>
 - <https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/>
-- <https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/>
+- <https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/>
+- <https://kubernetes.io/docs/concepts/workloads/pods/init-containers/>
+- <https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/>
 
-**Scheduling & Resources**
+**Sharing the Nodes**
 
 - <https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/>
+- <https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/>
+- <https://kubernetes.io/docs/concepts/policy/resource-quotas/>
 - <https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/>
 - <https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/>
-
-**Access Control & Security**
-
-- <https://kubernetes.io/docs/concepts/security/controlling-access/>
-- <https://kubernetes.io/docs/reference/access-authn-authz/rbac/>
-- <https://kubernetes.io/docs/concepts/security/rbac-good-practices/>
-- <https://kubernetes.io/docs/concepts/security/service-accounts/>
-- <https://kubernetes.io/docs/concepts/security/secrets-good-practices/>
-- <https://kubernetes.io/docs/concepts/security/pod-security-standards/>
-- <https://kubernetes.io/docs/concepts/security/pod-security-admission/>
-- <https://kubernetes.io/docs/tasks/configure-pod-container/security-context/>
-
-**Cluster Operations**
-
-- <https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/>
-- <https://kubernetes.io/docs/concepts/architecture/garbage-collection/>
-- <https://kubernetes.io/docs/concepts/overview/working-with-objects/owners-dependents/>
-- <https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/>
-
-**Troubleshooting**
-
-- <https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/>
-- <https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/>
-
-**Full-On Guide**
-
-- <https://www.baeldung.com/ops/kubernetes-series>
-
-**KEDA**
-
+- <https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/>
 - <https://keda.sh/docs/latest/concepts/>
 - <https://keda.sh/docs/latest/concepts/scaling-deployments/>
 
-**Kubernetes Distributions**
+**When Something Goes Wrong**
 
-- <https://www.redhat.com/en/technologies/cloud-computing/openshift>
+- <https://kubernetes.io/docs/concepts/workloads/pods/probes/>
+- <https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/>
+- <https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/>
+
+**Access Control**
+
+- <https://kubernetes.io/docs/concepts/security/controlling-access/>
+- <https://kubernetes.io/docs/concepts/security/service-accounts/>
+- <https://kubernetes.io/docs/reference/access-authn-authz/rbac/>
+- <https://kubernetes.io/docs/concepts/security/rbac-good-practices/>
+- <https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/>
+
+**Pod Security**
+
+- <https://kubernetes.io/docs/tasks/configure-pod-container/security-context/>
+- <https://kubernetes.io/docs/concepts/security/pod-security-standards/>
+- <https://kubernetes.io/docs/concepts/security/pod-security-admission/>
 - <https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/authentication_and_authorization/managing-pod-security-policies>
 
-**Videos**
+**Extending Kubernetes**
 
-*Kubernetes Crash Course*
-
-- <https://www.youtube.com/watch?v=X48VuDVv0do&pp=ygUDazhz>
-
-*K8S Architecture*
-
-- <https://www.youtube.com/watch?v=T4Z7visMM4E&t=1238s&pp=ygUDazhz>
-- <https://www.youtube.com/watch?v=xj_GjnD4uyI&t=1050s&pp=ygUDazhz>
+- <https://kubernetes.io/docs/concepts/extend-kubernetes/operator/>
+- <https://opentelemetry.io/docs/platforms/kubernetes/operator/>
+- <https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/>
+- <https://kubernetes.io/docs/concepts/overview/working-with-objects/owners-dependents/>
+- <https://kubernetes.io/docs/concepts/architecture/garbage-collection/>
+- <https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/>
 
 </details>

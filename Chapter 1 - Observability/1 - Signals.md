@@ -12,6 +12,8 @@ This part covers the main signals - logs, metrics, traces, and profiles: what ea
 - Understand how you can utilize context to your advantage, and how that context propagates across service boundaries.
 - Understand how spans can relate to each other beyond parent-child, using span links.
 - Understand what sampling is and why it's needed.
+- Understand metric types, cardinality, and RED metrics.
+- Understand what profiling adds to the other signals.
 
 ## Outcome
 
@@ -20,9 +22,9 @@ The outcome of this part should be a presentation explaining in-depth the concep
 In your presentation make sure there is an answer to the following questions:
 
 1. What are signals?
-2. What is a span? What does it consist of?
-    - Read about the context field. What does it consist of? Why does it contain those specific fields?
-    - Read about span events. Why are they needed? How do they differ from regular logs?
+2. What is a trace? What is a span, and what does it consist of?
+    - Read about the span context. What does it consist of? Why does it contain those specific fields?
+    - Read about span events. What were they designed to record, and how do they differ from regular logs?
     - Read about span links. A span normally has a single parent, but some work doesn't fit that model. Think of a consumer that reads a batch of 50 messages, each produced by a different trace, or a scheduled job kicked off by a request that has long since finished. How do span links describe these relationships, and how is a link different from a parent? Why can't you just make each of the 50 producers the parent?
 3. What is context propagation? When a request crosses from one service to the next over the network, how does the receiving service know which trace and span it belongs to?
     - What is baggage? How is it different from the trace context, and what would be a good (and a bad) thing to put in it?
@@ -64,3 +66,5 @@ Here are some useful links to start from, yet again, you are encouraged to searc
 - [Chapter 3](../assets/learning-opentelemetry-setting-up-and-operating-a-modern-observability-system.pdf).
 - [Chapter 5](../assets/observability-engineering-achieving-production.pdf)
 - [Chapter 6](../assets/observability-engineering-achieving-production.pdf)
+- [Chapter 16](../assets/observability-engineering-achieving-production.pdf)
+- [Chapter 17](../assets/observability-engineering-achieving-production.pdf)

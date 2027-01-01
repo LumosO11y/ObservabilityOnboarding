@@ -2,7 +2,7 @@
 
 ## Overview
 
-Helm is the de-facto package manager for Kubernetes: it packages a set of manifests into a reusable, versioned unit (a "chart") that can be templated, installed, upgraded, and rolled back as a single release, instead of a pile of YAML files you apply by hand.
+Helm is the package manager we use for Kubernetes. This part covers how charts are written, installed, and maintained.
 
 ## Goals
 
@@ -26,7 +26,7 @@ Helm is the de-facto package manager for Kubernetes: it packages a set of manife
 5. What is a chart dependency (subchart)? Give a realistic example of when you'd pull one in instead of writing everything yourself.
 6. What is a Helm repository, and how do `helm repo add` / `helm search repo` fit into finding and installing a third-party chart (e.g. the official OpenTelemetry Collector chart)? Where else can charts be stored besides a classic Helm repository? How does installing a chart from an OCI registry differ?
 7. What are Helm hooks (e.g. `pre-install`, `post-upgrade`)? What kind of problem would you use one to solve?
-8. What's the difference between Helm and Kustomize as ways to manage Kubernetes configuration? When would you reach for one over the other?
+8. What's the difference between Helm and Kustomize as ways to manage Kubernetes configuration? When would you choose one over the other?
 9. Do part 3 of MCK, and go over your chart with your mentor.
 
 ### Links

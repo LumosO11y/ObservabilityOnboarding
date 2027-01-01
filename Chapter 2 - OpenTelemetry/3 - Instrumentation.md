@@ -25,8 +25,8 @@ By the end of this part you should answer the following questions:
 6. OpenTelemetry offers ready-made instrumentation libraries for common frameworks (e.g. Flask). When there's no such library for the code you need to instrument, what are your options? Explain each in detail.
     1. Why won't we always have access to a ready-made instrumentation library?
     2. Give an example of a team from our unit that uses "custom instrumentation". Why did they choose this method?
-7. Some would say that manual instrumentation is sort of an art. In what cases should we avoid instrumenting our library/code? What would be considered over-instrumenting?
-8. In Chapter 1's Signals part you read about span events. OpenTelemetry deprecated the Span Event API in 2026. What replaces it, and why did the project make this change? What happens to existing span events, and who has to change their code?
+7. In what cases should we avoid instrumenting our library/code? What would be considered over-instrumenting?
+8. In Chapter 1's Signals part you read about span events. In 2026 OpenTelemetry announced that it is deprecating the Span Event API. What replaces it, and why did the project make this change? What happens to existing span events, and who has to change their code?
 9. Span links let a span point at spans other than its parent.
     1. How do you add a link to a span in the OpenTelemetry API? Does it matter whether you add it when the span starts or later, and how does that relate to what a sampler can see?
     2. Look at the OpenTelemetry messaging semantic conventions. When a consumer processes a batch of messages, which span gets the links, and where does each link point?

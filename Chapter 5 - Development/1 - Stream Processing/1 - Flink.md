@@ -2,11 +2,11 @@
 
 ## Overview
 
-In this part, you'll learn and try Flink, a powerful distributed stream processing platform.
+In this part, you'll learn and try Flink, a distributed stream processing framework.
 
 Note that we use Flink with Java, because it's Flink's native programming language.
 
-> **Which Flink?** We run Flink 2.3, and the documentation links below point at the 2.3 docs. Flink 2.0 removed several older APIs, such as the DataSet API and the legacy `SourceFunction`/`SinkFunction`. The book below and parts of the training material predate that, so make sure the APIs you use in the exercise still exist in 2.3.
+> **Which Flink?** We run Flink 2.3, and the documentation links below point at the 2.3 docs. Flink 2.0 removed several older APIs, such as the DataSet API and the legacy `SourceFunction`/`SinkFunction`. The book below and the training repository predate that, so make sure the APIs you use in the Kafka exercise (step 5) still exist in 2.3.
 
 ## Goals
 
@@ -22,10 +22,10 @@ Note that we use Flink with Java, because it's Flink's native programming langua
 1. Read Chapters 1 & 2 in the book [Stream Processing with Apache Flink](../../assets/Stream%20Processing%20with%20Apache%20Flink.pdf).
 2. Watch the videos in the following playlist:
     - [Building Apache Flink Applications in Java](https://www.youtube.com/playlist?list=PLa7VYi0yPIH0QEIcyvZE5p4zMR0ln4aAe)
-3. Do the exercise [rides-and-fares](https://github.com/apache/flink-training/tree/master/rides-and-fares) from Apache's flink training repository (don't look at the solution).
+3. Do the exercise [rides-and-fares](https://github.com/apache/flink-training/tree/master/rides-and-fares) from Apache's flink training repository (don't look at the solution). The repository is built on Flink 1.17 and needs Java 11, so run it as is rather than upgrading it.
 4. Read the following pages from Flink's documentation. We encourage you to read more subjects from the documentation that you find interesting!
     - [Anatomy of a flink cluster](https://nightlies.apache.org/flink/flink-docs-release-2.3/docs/concepts/flink-architecture/#anatomy-of-a-flink-cluster)
-    - [Task slots and parallelism](https://nightlies.apache.org/flink/flink-docs-release-2.3/docs/concepts/flink-architecture/#tasks-and-operator-chains)
+    - [Task slots and parallelism](https://nightlies.apache.org/flink/flink-docs-release-2.3/docs/concepts/flink-architecture/#task-slots-and-resources)
     - [Operators - Data Transformations](https://nightlies.apache.org/flink/flink-docs-release-2.3/docs/dev/datastream/operators/overview/)
     - [Process Function](https://nightlies.apache.org/flink/flink-docs-release-2.3/docs/dev/datastream/operators/process_function/)
     - [State](https://nightlies.apache.org/flink/flink-docs-release-2.3/docs/concepts/stateful-stream-processing/)
@@ -47,7 +47,7 @@ Note that we use Flink with Java, because it's Flink's native programming langua
 1. What problem does stream processing solve that batch processing doesn't, and where does Flink fit into that picture?
 2. What is a Flink cluster made of? What roles do the JobManager and TaskManager play?
 3. What are Task Slots, and how do they relate to parallelism in a Flink job?
-4. What is the difference between a DataStream operator like `map`/`filter` and a `ProcessFunction`? When would you reach for a `ProcessFunction` instead?
+4. What is the difference between a DataStream operator like `map`/`filter` and a `ProcessFunction`? When would you use a `ProcessFunction` instead?
 5. What is "state" in a stateful stream processing job, and why can't you just keep it in a regular Java variable?
 6. What is the difference between Keyed State and Operator State?
 7. What is RocksDB, and why would you choose the RocksDB state backend over the default in-memory one?

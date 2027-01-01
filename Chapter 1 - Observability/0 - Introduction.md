@@ -20,7 +20,6 @@ In your markdown make sure there is an answer to the following questions:
 2. How does monitoring and visibility differ from observability? How do they relate to it?
 3. What are the different types of Observability? Explain what each means and give some real-world examples of how they are used.
 4. What is Data Observability?
-     - Elaborate more on this concept.
      - What are the 5 pillars of Data Observability?
      - What are the components that help us achieve this data observability?
      - Where does Data Observability focus in our data pipeline journey?
@@ -39,7 +38,6 @@ Here are some useful links to start from. We highly encourage you to search more
 - <https://www.youtube.com/watch?v=j8X0xiHTW54>
 - <https://www.simform.com/blog/three-types-of-observability/>
 - <https://www.splunk.com/en_us/blog/learn/data-observability.html>
-- <https://www.strongdm.com/observability>
 - [Chapter 1](../assets/learning-opentelemetry-setting-up-and-operating-a-modern-observability-system.pdf)
 - [Chapter 1](../assets/observability-engineering-achieving-production.pdf)
 - [Chapter 2](../assets/observability-engineering-achieving-production.pdf)

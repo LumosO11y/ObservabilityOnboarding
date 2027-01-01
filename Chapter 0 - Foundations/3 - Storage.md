@@ -14,9 +14,6 @@ Every database and data system you'll meet later ends up writing its data somewh
 
 ## Outcome
 
-<details>
-<summary><strong>Questions you should be able to answer by the end of this block (click to expand)</strong></summary>
-
 **Storage Fundamentals**
 
 1. What is the difference between volatile and persistent storage? What is ephemeral storage?
@@ -52,8 +49,6 @@ Every database and data system you'll meet later ends up writing its data somewh
 3. What does it mean for an object store to be "S3-compatible", and why would a self-hosted system want to be?
 4. Ask your mentor which solutions we use for block, file, and object storage. For the one behind our object storage, which part of it gives us an S3-compatible API?
 
-</details>
-
 ### Links
 
 <details>
@@ -62,7 +57,7 @@ Every database and data system you'll meet later ends up writing its data somewh
 **Storage Fundamentals**
 
 - <https://www.digitalocean.com/community/tutorials/an-introduction-to-storage-terminology-and-concepts-in-linux>
-- <https://www.ibm.com/think/topics/iops>
+- <https://docs.aws.amazon.com/ebs/latest/userguide/ebs-io-characteristics.html>
 - <https://en.wikipedia.org/wiki/Standard_RAID_levels>
 
 **Storage Types**

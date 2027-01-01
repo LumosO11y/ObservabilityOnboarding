@@ -2,7 +2,7 @@
 
 ## Overview
 
-Grafana is the visualization and dashboarding layer of our observability stack - it's where metrics, logs, and traces from our other tools actually get looked at side by side. Together with Grafana Labs' own backends it forms the **LGTM stack**. This part covers what Grafana is and how it's built, a high-level look at the LGTM stack, and two of its backends in more depth: Tempo and Pyroscope.
+Grafana is the dashboarding layer of our observability stack. Together with Grafana Labs' own backends it forms the **LGTM stack**. This part covers what Grafana is and how it's built, a high-level look at the LGTM stack, and two of its backends in more depth: Tempo and Pyroscope.
 
 ## Goals
 
@@ -20,8 +20,8 @@ Grafana is the visualization and dashboarding layer of our observability stack -
 2. What is a data source, and how does Grafana stay agnostic to where the underlying data (metrics, logs, traces) actually lives?
 3. At a high level, how do Grafana's frontend and backend interact with a data source when a dashboard loads? Where do plugins fit in?
 4. Build a dashboard on top of a Prometheus data source (ask your mentor which Grafana to use). Make it reusable with a dashboard variable, for example to pick the service. What did you visualize, and why did you pick each panel type?
-5. What does `[$__rate_interval]` do, and why is it preferred over a hardcoded range like `[5m]` in a PromQL query on a Grafana dashboard?
-6. What do the "Legend Format" and "Min Step" query options control, and when would you enable "Instant Query" on a panel?
+5. What do the "Legend" and "Min step" query options control? When would you set a query's "Type" to Instant instead of Range?
+6. What does `[$__rate_interval]` do, and why is it preferred over a hardcoded range like `[5m]` in a PromQL query on a Grafana dashboard?
 
 ### The LGTM Stack
 
@@ -30,17 +30,17 @@ Grafana is the visualization and dashboarding layer of our observability stack -
 
 ### Tempo
 
-1. How does Tempo store traces, and why does it use object storage instead of a database with full indexes? What trade-off does that create when you want to search for traces?
-2. Which Tempo components does a trace pass through on its way in, and which ones answer a query? Where does the trace live at each stage?
-3. What is TraceQL, and how does querying traces differ from querying metrics with PromQL? Write a TraceQL query that finds the slow spans of a single service.
-4. What's the difference between Tempo's monolithic and microservices deployment modes, and when would you choose one over the other?
+1. Where, and in what format, does Tempo store traces? How is that different from a database that indexes every field, and what does it mean for searching traces?
+2. What's the difference between Tempo's monolithic and microservices deployment modes, and when would you choose one over the other?
+3. In microservices mode, which Tempo components does a trace pass through on its way in, and which ones answer a query? Where does the trace live at each stage?
+4. What is TraceQL, and how does querying traces differ from querying metrics with PromQL? Write a TraceQL query that finds the slow spans of a single service.
 5. In the Collector part you found a way to get RED metrics out of traces. Tempo can do something similar on its own side. Which Tempo component does it, and what else can it generate from traces? When would you rather do it in Tempo, and when in the Collector?
 
 ### Pyroscope
 
-1. You learned what continuous profiling is in Chapter 1. What does running a profiler continuously in production cost, and how does Pyroscope keep that overhead low enough to leave it on?
-2. What is a flame graph, and how do you read one?
-3. At a high level, how does Pyroscope collect profiling data from an application, and how does that data end up visualized in Grafana?
+1. You learned what continuous profiling is in Chapter 1. At a high level, how does Pyroscope collect profiling data from an application, and how does that data end up visualized in Grafana?
+2. What does running a profiler continuously in production cost, and how does Pyroscope keep that overhead low enough to leave it on?
+3. What is a flame graph, and how do you read one?
 
 ### Links
 
@@ -53,7 +53,7 @@ Grafana is the visualization and dashboarding layer of our observability stack -
 - [Grafana Tutorials & Guides](https://grafana.com/tutorials/)
 - [Grafana Learning Journeys](https://grafana.com/docs/learning-journeys/)
 - [Query and Transform Data](https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/query-transform-data/)
-- [Dashboard Variables](https://grafana.com/docs/grafana/latest/dashboards/variables/)
+- [Dashboard Variables](https://grafana.com/docs/grafana/latest/visualizations/dashboards/variables/)
 - [Prometheus Template Variables](https://grafana.com/docs/grafana/latest/datasources/prometheus/template-variables/)
 - [Grafana Architecture Explained](https://dev.to/favxlaw/grafana-architecture-explained-how-the-backend-and-data-flow-work-49d0)
 - [High-Level Architecture (video)](https://www.youtube.com/watch?v=SRZlYjKBkPw)
@@ -86,7 +86,7 @@ Grafana is the visualization and dashboarding layer of our observability stack -
 
 - [Pyroscope Documentation](https://grafana.com/docs/pyroscope/latest/)
 - [Getting Started](https://grafana.com/docs/pyroscope/latest/get-started/)
-- [Pyroscope Architecture](https://grafana.com/docs/pyroscope/latest/reference-pyroscope-architecture/)
+- [Pyroscope Architecture](https://grafana.com/docs/pyroscope/latest/reference-pyroscope-v2-architecture/)
 - [Pyroscope Data Source in Grafana](https://grafana.com/docs/grafana/latest/datasources/pyroscope/)
 - [Continuous Profiling with Pyroscope (video)](https://www.youtube.com/watch?v=XL2yTCPy2e0)
 - [Pyroscope GitHub Repository](https://github.com/grafana/pyroscope)

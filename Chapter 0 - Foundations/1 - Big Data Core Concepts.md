@@ -2,7 +2,7 @@
 
 ## Overview
 
-This part lays the foundation for your journey into data and observability. You'll go over the core concepts that underpin the modern data landscape, and get comfortable with the vocabulary you'll see everywhere else in this repo.
+This part introduces data and observability. You'll go over the core concepts that underpin the modern data landscape, and get comfortable with the vocabulary you'll see everywhere else in this repo.
 
 > **Note:** This is your first real day in the world of data. Don't worry about diving deep into every topic - focus on understanding the big picture. You'll revisit most of these concepts in depth in later chapters.
 

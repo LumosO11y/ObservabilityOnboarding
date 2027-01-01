@@ -23,13 +23,11 @@ In your markdown make sure there is an answer to the following questions:
     - What is an error budget, and how do teams use it?
 3. What are KPIs? How do they relate to SLI, SLO and SLA? How do they differ?
 4. What are golden signals? Explain each one of them. How do they compare to the RED metrics from the Signals part, and to the USE method?
-5. Explain the differences between Synthetic monitoring & RUM, where they differ and where they are alike.
-6. Explain the concept of Session Replay. What does it let you see that other kinds of monitoring don't?
-7. Choose 4 features that RUM has, and explain their usage. How do they take place in the real-world?
-8. What is MTTD and MTTR?
-9. What are alerts? Why are they important? What is an alert manager?
-10. List 2 more insights Observability gives your system and explain them.
-11. Provide a list of at least 3 on-prem observability solutions and 3 cloud observability solutions that exist today with comparison between them.
+5. What is Real User Monitoring (RUM)? What is synthetic monitoring? What can each tell you that the other can't?
+6. Pick 3 RUM features, including Session Replay, and explain what each lets you see that backend telemetry doesn't.
+7. What are alerts? Why are they important? What is an alert manager?
+8. What are MTTD and MTTR, and how do good alerts and telemetry affect each?
+9. Provide a list of at least 3 on-prem observability solutions and 3 cloud observability solutions that exist today with comparison between them.
 
 ### Links
 
@@ -45,6 +43,8 @@ In your markdown make sure there is an answer to the following questions:
 - <https://signoz.io/comparisons/dynatrace-vs-appdynamics/>
 - <https://www.dynatrace.com/knowledge-base/golden-signals/>
 - <https://www.brendangregg.com/usemethod.html>
-- [Chapter 16](../assets/observability-engineering-achieving-production.pdf)
-- [Chapter 17](../assets/observability-engineering-achieving-production.pdf)
+- <https://www.atlassian.com/incident-management/kpis/common-metrics>
+- [Chapter 12](../assets/observability-engineering-achieving-production.pdf)
+- [Chapter 13](../assets/observability-engineering-achieving-production.pdf)
+- [Chapter 15](../assets/observability-engineering-achieving-production.pdf)
 - [Chapter 19](../assets/observability-engineering-achieving-production.pdf)

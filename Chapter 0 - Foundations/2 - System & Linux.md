@@ -18,8 +18,8 @@ Everything you'll work with in this onboarding - containers, Kubernetes, collect
 
 **Environment**: No Linux machine handy? Do this exercise on [Killercoda](https://killercoda.com/) (free, browser-based Linux terminal, no install needed) or in WSL if you're on Windows. If neither works for you, ask your mentor for a VM.
 
-**Goal**: Find "hidden" information about the computer using *only* the terminal.
-**Scenario**: You have been given a mystery server. You need to identify its "DNA" (hardware), its "Health" (processes), and its "Security" (permissions).
+**Goal**: Find information about the computer using *only* the terminal.
+**Scenario**: You have been given an unfamiliar server. Identify its hardware, its processes, and its permissions.
 **Instructions**: Note down the commands you used.
 
 1. **The Version Check**: Find out exactly which version of the Linux Kernel is running.
@@ -39,9 +39,6 @@ Everything you'll work with in this onboarding - containers, Kubernetes, collect
 
 ## Outcome
 
-<details>
-<summary><strong>Questions you should be able to answer by the end of this block (click to expand)</strong></summary>
-
 1. What was before virtualization? What was "Server Sprawl," and how did it affect the physical design and cost of data centers?
 2. What problems did virtualization solve and how?
 3. What is an Operating system?
@@ -50,11 +47,11 @@ Everything you'll work with in this onboarding - containers, Kubernetes, collect
 6. What is the shell?
 7. What are the components of an operating system? How do they interact with each other?
 8. Explain the role of the Kernel. If an application wants to write data to a hard drive, why can't it just talk to the hardware directly?
-9. Describe the step-by-step process that occurs when a user-space application executes a System Call. What is "Context Switching," and why is it necessary for system security?
-10. Walk us through what happens the moment you press the power button on a computer. What is the hand-off process between the BIOS/UEFI and the OS Kernel?
-11. At what exact point in the boot process does the computer stop being "generic hardware" and start being "Linux"?
+9. What happens, step by step, when an application makes a system call? What is the difference between user mode and kernel mode, and why does the CPU enforce it? How is moving between them different from a context switch?
+10. What happens after you press the power button on a computer? How does the BIOS/UEFI hand over to the OS kernel?
+11. What is the first process the kernel starts, and what is it responsible for?
 12. Compare and contrast Bare Metal and Hosted hypervisors. In what scenario would each be preferred over the other?
-13. How does a Virtual Machine "believe" it has its own CPU and RAM when, in reality, it is sharing physical resources with 20 other machines?
+13. What is a Virtual Machine? How can 20 of them share one server's CPU and RAM while each runs as if it had its own?
 14. List the essential components of a VM. Which of these is responsible for making a VM "portable" across different physical servers?
 15. We need to move a legacy application from an old physical server to a virtualized environment. What are the biggest risks, and how does the "Hypervisor" layer help make this possible?
 16. What is the difference between a Monolithic Kernel and a Microkernel?
@@ -71,10 +68,10 @@ Everything you'll work with in this onboarding - containers, Kubernetes, collect
 27. What is the "root" in Linux? Why is it important?
 28. What is the danger in giving files or programs root permissions?
 29. How does the Kernel prevent a standard user from accidentally deleting critical system files?
-30. If I run `rm -rf /`, why is that the most famous "horror story" in Linux history? What safeguards exist today against running it by accident, and what difference does it make whether you run it as a regular user or as root?
+30. What does `rm -rf /` do? What safeguards exist today against running it by accident, and what difference does it make whether you run it as a regular user or as root?
 31. How do you check which processes are consuming the most CPU in real-time?
 32. A developer tells you their VM is running slow. Using Linux commands, walk us through how you would diagnose whether the bottleneck is CPU, Memory, or Disk I/O.
-33. What is a process signal? What is the difference between `SIGTERM` and `SIGKILL`, and why does it matter which one a process receives when it's asked to stop?
+33. What is a process? When it ends, how does whoever started it know whether it succeeded or failed? What is a signal, and what is the difference between `SIGTERM` and `SIGKILL` when a process is asked to stop?
 34. What are CGroups? What are Linux namespaces? What does each one control, and how are they different?
 35. What is a port, and what does it mean for a process to "listen" on one? What is the difference between a server binding to `127.0.0.1` and binding to `0.0.0.0`?
 36. What is the difference between TCP and UDP? Give a use case for each.
@@ -88,8 +85,6 @@ Everything you'll work with in this onboarding - containers, Kubernetes, collect
 44. What is the CNCF (Cloud Native Computing Foundation), and what is its mission?
 45. What are famous projects of CNCF?
 46. How is the Linux Foundation related to CNCF?
-
-</details>
 
 ### Links
 
